@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Hub</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 0; }
+    header { background: #d40000; padding: 15px; text-align: center; }
+    header h1 { margin: 0; }
+    nav { background: #222; display: flex; justify-content: center; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; padding: 10px 20px; display: block; }
+    nav a:hover { background: #d40000; }
+    section { padding: 20px; }
+    h2 { color: #d40000; }
+    .driver, .news-item, .poll { background: #222; margin: 10px 0; padding: 10px; border-radius: 5px; }
+    .rank { color: #ffd700; font-weight: bold; }
+    button { background: #d40000; color: #fff; border: none; padding: 8px 12px; border-radius: 3px; cursor: pointer; }
+    button:hover { background: #ff4c4c; }
+    .poll-result { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>F1 Hub</h1>
+</header>
+
+<nav>
+    <a href="#drivers">Гонщики</a>
+    <a href="#ranking">Рейтинг</a>
+    <a href="#news">Новости</a>
+    <a href="#poll">Опрос</a>
+    <a href="mailto:Fiddyvghddg@gmail.com">Связаться</a>
+</nav>
+
+<section id="drivers">
+    <h2>Гонщики</h2>
+    <div class="driver"><strong>Льюис Хэмилтон</strong><br>Команда: Mercedes<br>Страна: Великобритания</div>
+    <div class="driver"><strong>Макс Ферстаппен</strong><br>Команда: Red Bull Racing<br>Страна: Нидерланды</div>
+    <div class="driver"><strong>Шарль Леклер</strong><br>Команда: Ferrari<br>Страна: Монако</div>
+</section>
+
+<section id="ranking">
+    <h2>Рейтинг гонщиков</h2>
+    <ol>
+        <li class="rank">Макс Ферстаппен - 392 очка</li>
+        <li class="rank">Льюис Хэмилтон - 310 очков</li>
+        <li class="rank">Шарль Леклер - 284 очка</li>
+    </ol>
+</section>
+
+<section id="news">
+    <h2>Новости</h2>
+    <div class="news-item" id="news-container">
+        <!-- Новости будут обновляться через JS -->
+    </div>
+</section>
+
+<section id="poll">
+    <h2>Опрос: Кто выиграет следующую гонку?</h2>
+    <div class="poll">
+        <button onclick="vote('Ферстаппен')">Макс Ферстаппен</button>
+        <button onclick="vote('Хэмилтон')">Льюис Хэмилтон</button>
+        <button onclick="vote('Леклер')">Шарль Леклер</button>
+        <div class="poll-result" id="poll-result"></div>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 F1 Hub | Контакты: <a href="mailto:Fiddyvghddg@gmail.com" style="color:#ffd700;">Fiddyvghddg@gmail.com</a>
+</footer>
+
+<script>
+// Плавный скролл
+document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+});
+
+// Новости (динамические)
+const newsData = [
+    {title:"Ферстаппен выиграл Гран-при Италии", date:"3 октября 2025"},
+    {title:"Хэмилтон возвращается после травмы", date:"1 октября 2025"},
+    {title:"Следующий этап в Бразилии: прогнозы и фавориты", date:"10 октября 2025"}
+];
+const newsContainer = document.getElementById('news-container');
+newsData.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'news-item';
+    div.innerHTML = `<strong>${item.title}</strong><br>${item.date}`;
+    newsContainer.appendChild(div);
+});
+
+// Опрос
+let votes = { 'Ферстаппен':0, 'Хэмилтон':0, 'Леклер':0 };
+function vote(driver){
+    votes[driver]++;
+    const total = votes['Ферстаппен'] + votes['Хэмилтон'] + votes['Леклер'];
+    const resultText = `Макс Ферстаппен: ${((votes['Ферстаппен']/total)*100||0).toFixed(0)}%<br>
+                        Льюис Хэмилтон: ${((votes['Хэмилтон']/total)*100||0).toFixed(0)}%<br>
+                        Шарль Леклер: ${((votes['Леклер']/total)*100||0).toFixed(0)}%`;
+    document.getElementById('poll-result').innerHTML = resultText;
+}
+</script>
+
+</body>
+</html>
